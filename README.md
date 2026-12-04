@@ -37,8 +37,6 @@ python app.py
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub repository details.
-
 ## Usage
 
 1. Enter a Yahoo Finance ticker or select a quick-pick symbol.
