@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101512">
+    <title>Market Pulse | Indian Stock Market</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Market Pulse home">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>market<span class="brand-light">pulse</span></span>
+        </a>
+        <div class="live-indicator"><span></span> INDIA MARKET DATA</div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">INDIAN MARKET OVERVIEW <span id="today"></span></p>
+        <h1>See the trend.<br><span>Make your next move.</span></h1>
+        <p class="subheading">Track NSE and BSE stocks, NIFTY 50, and SENSEX with live market data.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Find a stock">
+        <label for="ticker">TICKER SYMBOL</label>
+        <div class="search-row">
+          <div class="input-wrap"><span aria-hidden="true">#</span><input id="ticker" value="^NSEI" maxlength="15" autocomplete="off" spellcheck="false" aria-label="Ticker symbol"></div>
+          <button id="search" type="button">View stock <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="suggestions">INDIAN MARKETS
+          <button data-symbol="^NSEI">NIFTY 50</button>
+          <button data-symbol="^BSESN">SENSEX</button>
+          <button data-symbol="RELIANCE.NS">RELIANCE (JIO parent)</button>
+          <button data-symbol="JIOFIN.NS">JIOFIN</button>
+          <button data-symbol="TCS.NS">TCS</button>
+          <button data-symbol="INFY.NS">INFOSYS</button>
+          <button data-symbol="HDFCBANK.NS">HDFC BANK</button>
+        </p>
+        <p class="market-note">JIOFIN is Jio Financial Services; Reliance Industries is the listed parent of Jio Platforms.</p>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite">Loading market data…</div>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="quote-card card">
+          <div class="card-heading"><div><p class="eyebrow">CURRENT PRICE</p><h2 id="symbol">AAPL</h2></div><span class="market-tag"><i></i> MARKET DATA</span></div>
+          <p class="price" id="price">—</p>
+          <p class="change" id="change">—</p>
+          <p class="updated">Updated <span id="updated">—</span></p>
+        </div>
+
+        <div class="prediction-card card">
+          <div class="card-heading"><div><p class="eyebrow">TREND ESTIMATE</p><h2>Next-session estimate</h2></div><span class="spark" aria-hidden="true">⌁</span></div>
+          <p class="price" id="prediction">—</p>
+          <p class="change" id="prediction-change">—</p>
+          <p class="updated">Linear trend from the last 20 trading sessions</p>
+        </div>
+
+        <div class="chart-card card">
+          <div class="card-heading">
+            <div><p class="eyebrow">PRICE HISTORY</p><h2 id="chart-title">Last 3 months</h2></div>
+            <div class="chart-actions">
+              <div class="chart-controls" role="group" aria-label="Chart style">
+                <button class="style-button active" data-style="line" type="button" aria-pressed="true">Line</button>
+                <button class="style-button" data-style="candles" type="button" aria-pressed="false">Candles</button>
+              </div>
+              <div class="chart-controls" role="group" aria-label="Chart range">
+                <button class="range-button" data-range="1mo" type="button">1M</button>
+                <button class="range-button active" data-range="3mo" type="button">3M</button>
+                <button class="range-button" data-range="6mo" type="button">6M</button>
+                <button class="range-button" data-range="1y" type="button">1Y</button>
+              </div>
+            </div>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Stock price history chart"></div>
+          <div id="chart-labels" class="chart-labels"></div>
+        </div>
+
+        <div class="details-card card">
+          <div class="card-heading"><div><p class="eyebrow">COMPANY & MARKET</p><h2 id="company-name">—</h2></div><span id="exchange" class="chart-unit">—</span></div>
+          <div class="detail-grid">
+            <div class="detail-item"><span>SECTOR</span><strong id="sector">—</strong></div>
+            <div class="detail-item"><span>INDUSTRY</span><strong id="industry">—</strong></div>
+            <div class="detail-item"><span>MARKET CAP</span><strong id="market-cap">—</strong></div>
+            <div class="detail-item"><span>52-WEEK RANGE</span><strong id="week-range">—</strong></div>
+            <div class="detail-item"><span>DAY OPEN</span><strong id="day-open">—</strong></div>
+            <div class="detail-item"><span>DAY HIGH / LOW</span><strong id="day-range">—</strong></div>
+            <div class="detail-item"><span>VOLUME</span><strong id="volume">—</strong></div>
+          </div>
+          <p id="details-note" class="updated"></p>
+        </div>
+
+        <div class="alerts-card card">
+          <div class="card-heading">
+            <div><p class="eyebrow">PRICE ALERTS</p><h2>Get notified at your target</h2></div>
+            <span class="chart-unit">CHECKED EVERY MINUTE</span>
+          </div>
+          <form id="alert-form" class="alert-form">
+            <label class="sr-only" for="alert-direction">Alert condition</label>
+            <select id="alert-direction">
+              <option value="above">Price rises to / above</option>
+              <option value="below">Price falls to / below</option>
+            </select>
+            <label class="sr-only" for="alert-target">Target price</label>
+            <input id="alert-target" type="number" min="0.01" step="any" placeholder="Target price" required>
+            <button type="submit">Add alert</button>
+          </form>
+          <p id="alert-feedback" class="alert-feedback" role="status" aria-live="polite"></p>
+          <ul id="alert-list" class="alert-list"></ul>
+          <p class="updated">Alerts are saved in this browser and checked each minute while this ticker is selected and the dashboard is open.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Data provided by Yahoo Finance. Quotes may be delayed.</p>
+        <p>Trend estimates are informational only, not financial advice.</p>
+        <p id="refresh-note">Auto-refreshes every 60 seconds.</p>
+      </footer>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
