@@ -52,8 +52,6 @@ Ticker examples:
 - NIFTY 50: `^NSEI`
 - SENSEX: `^BSESN`
 
-Jio Platforms is not separately listed. Reliance Industries (`RELIANCE.NS`) is its listed parent.
-
 Alerts are saved in the current browser and checked once per minute while the selected ticker and dashboard tab remain open.
 
 ## How the Estimate Works
